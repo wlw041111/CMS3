@@ -16,6 +16,10 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(loginInterceptor)
                 .addPathPatterns("/api/**")  // 拦截所有以 /api 开头的请求
-                .excludePathPatterns("/api/auth/login"); // 排除登录接口，否则没登录永远进不去登录页
+                .excludePathPatterns(
+                        "/api/auth/login",
+                        "/api/news/public/**",
+                        "/api/news/attachments/**"
+                ); // 排除登录接口和附件直连预览/下载地址
     }
 }
